@@ -1,6 +1,6 @@
 function [im_profile_rot,rot_prof_x,rot_prof_y] = quad_image_rotation(im,roi_width,prof_x,prof_y,x_profile)
 
-f = waitbar(0,'1','Name','ROI Expansion');
+f = waitbar(0,'1','Name','Orthogonal Expansion');
 for i = 1 : (numel(prof_x) - 1)
     ang(i) = atan2((prof_y(i+1) - prof_y(i)), (prof_x(i+1) - prof_x(i)));
 end

@@ -43,7 +43,7 @@ plot(xy(:,1),xy(:,2),'+')
 set(gca,"YDir","reverse")
 p = linspace(0,1,10);
 for i = 1:10
-sp = csaps(xy(:,1),xy(:,2),p(i));
+sp = csaps(xy(:,1),xy(:,2),1);
 fnplt(sp);
 end
 

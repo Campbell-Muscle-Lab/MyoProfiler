@@ -1,14 +1,20 @@
 function test_binary
 
-
-
 im = imread("myomesin.png");
 
+im = rescale(im);
+max(max(im))
+% bin_im = imbinarize(im,'adaptive',Sensitivity=0.5);
+bin_im = imbinarize(im,0.375);
 
-bin_im = imbinarize(im,'adaptive',Sensitivity=0.35);
+
+figure(2)
+clf
+imshowpair(im,bin_im,'montage')
+return
 bin_im = bwareaopen(bin_im, 200);
 bin_im = imfill(bin_im, 'holes');
-
+return
 % bin_im = imcrop(bin_im,[800 700 1000 1000]);
 
 

@@ -23,13 +23,9 @@ After a few seconds, you should see the program window, given below.
 
 <a href="media/myofibril_profiler_app.png" target="_blank">![myofibril_profiler_app](media/myofibril_profiler_app.png)</a>
 
-Hover over to the Labeling panel and click on the dropdown menu, shown in red rectangle. Select the Across option. 
+Hover over to the Labeling panel and click on the dropdown menu, shown in red rectangle. Select the Z/M Line option. 
 
 <a href="media/labeling_drop_down.png" target="_blank">![labeling_drop_down](media/labeling_drop_down.png)</a>
-
-Please note that the Across interface is slightly different than the Along.
-
-<a href="media/z_line_interface.png" target="_blank">![z_line_interface](media/z_line_interface.png)</a>
 
 ## User panels
 
@@ -37,7 +33,7 @@ The interface is divided into multiple panels:
 
 - Controls: The user controls are accessed in this panel:
     + Channel Colormap: Users can either use the emission wavelengths of each channel or [a generic colormap](https://en.wikipedia.org/wiki/Parula) for pseudo coloring and trace colors.
-    + ROI: The regions of interest (ROI) is selected through this panel. By default, the ROIs are derived from splines, but users can expand them into quadrilaterals to average around the spline.
+    + Region Selection: The analysis regions are selected through this panel. By default, the selections are derived from splines, but users can average orthogonal to spline using the width option.
     + Profile: The software uses a [peak finding algorithm](https://www.mathworks.com/help/signal/ref/findpeaks.html) to identify the crescents and troughs in the profile. Users can change the default values through this panel. More detail on these options can be found below.
 - Image Display: Loaded images are displayed in this panel. Channel tabs and an additional tab for the merged image is automatically generated.
 - Profiler Panel: Extracted profiles are shown in this panel. Since the profiles are two-dimensional, there are additional displays for "views" from horizontal and vertical image axes.
@@ -93,7 +89,7 @@ You can hover over the images to reveal the toolbar to Zoom In, Zoom Out, and Re
 
 <a href="media/image_loaded_image_tools.png" target="_blank">![image_loaded_image_tools](media/image_loaded_image_tools.png)</a>
 
-A zoomed in view is useful for qualitative localization and judiciously select ROIs. 
+A zoomed in view is useful for qualitative localization.
 
 <a href="media/nikon_image_merged_zoom.png" target="_blank">![nikon_image_merged_zoom](media/nikon_image_merged_zoom.png)</a>
 
@@ -133,9 +129,9 @@ Please note that in the Standard Formats case, users are expected to provide the
 
 Although the rest of the tutorial uses the loaded standard image, users can get the same results using the Nikon images.
 
-### Region of interests
+### Selection
 
-Now that the image is loaded, users can define their ROI that they want to analyze. Click the Select Points button under the ROI panel shown in the red rectangle.
+Now that the image is loaded, users can define their section of the image that they want to analyze. Click the Select Points button shown in the red rectangle.
 
 <a href="media/select_points.png" target="_blank">![select_points](media/select_points.png)</a>
 
@@ -143,13 +139,13 @@ Once clicked the mouse cursor changes to a crosshair for users to pick points. U
 
 <a href="media/select_roi.png" target="_blank">![select_roi](media/select_roi.png)</a>
 
-Once the ROI is determined, MyoProfiler defines a spline using the selected points as the controls. The generated spline appears as magenta and in this case it resembles a line as there are only 2 control points. Since all the channels are simultaneously analyzed, software copies the ROI and the splines onto the image and binary channels. Users can define the ROIs in any image channel they prefer.
+MyoProfiler defines a spline using the selected points as the controls. The generated spline appears as magenta and in this case it resembles a line as there are only 2 control points. Since all the channels are simultaneously analyzed, software copies the splines onto the other channels. Users can define the splines in any channel they prefer.
 
-Here is the ROI and spline in the Channel 1 axis.
+Here is the selection spline in the Channel 2 axis.
 
 <a href="media/select_roi_channel_1.png" target="_blank">![select_roi_channel_1](media/select_roi_channel_1.png)</a>
 
-The ROI and spline can be also found in the Merged image axis. Once again, this tab is used for qualitative review.
+The selection spline can be also found in the Merged image axis. Once again, this tab is used for qualitative review.
 
 <a href="media/select_roi_merged.png" target="_blank">![select_roi_merged](media/select_roi_merged.png)</a>
 
@@ -159,7 +155,7 @@ The ROI and spline can be also found in the Merged image axis. Once again, this 
 <a href="media/extracted_profiles.png" target="_blank">![extracted_profiles](media/extracted_profiles.png){: style="float: left"}</a>
 
 <p style="text-align: justify;">
-Once the ROIs are defined, the software initiates the analysis. The pixel intensity is extracted along the crosssection of the generated spline. Since the spline is defined in the 2 dimensional space of the horizontal and vertical image axes. Therefore, the extracted profiles are shown in a 3 dimensional axes. The trace colors follow the Channel Colormap scheme. Channel 1 results are shown in green and the Channel 2 results are shown in orange throughout this tutorial.</p>
+The pixel intensity is extracted along the crosssection of the generated spline. Since the spline is defined in the 2 dimensional space of the horizontal and vertical image axes. Therefore, the extracted profiles are shown in a 3 dimensional axes. The trace colors follow the Channel Colormap scheme. Channel 1 results are shown in green and the Channel 2 results are shown in orange throughout this tutorial.</p>
 
 <p style="text-align: justify;">
 The extracted profiles are formed by patterns of troughs and crescents and the software uses a peak finding algorithm to identify them. The Z-lines are the starting point and crucial for the rest of the analysis. Since they are probed with a fluorescent agent, they appear as bright in the images with relatively high intensity. The identification is performed on the extracted profile and then locations are marked on respective x and y axes. The Z-lines are shown with dashed lines on the horizontal and vertical image axes figures. Please note that the software specifically aims to capture the peaks with the high intensity in Z line labeling case.
@@ -203,15 +199,15 @@ Since the extracted profiles are cyclic, it is important to not to mark all the 
 
 The Z-line prominence value is increased to 0.8 and only three of the peaks are labeled as Z-lines. This option might be useful for troubleshooting purposes, but it resulted in with an unwanted result in this case.
 
-<h5>ROI update</h5>
+<h5>Selection update</h5>
 
-Each ROI is attached to a callback at the backend to update the calculations once the position is changed. This feature is executed once users are done with repositioning. The blue circles are the anchors of the ROI and can be moved anywhere around the image. Any available anchor point can be used for this purpose. The ROIs and generated splines are updated in all the channels. Users can perform this from any image axis they want. The below video provides and example.
+Each selection spline is attached to a callback at the backend to update the calculations once the position is changed. This feature is executed once users are done with repositioning. The blue circles are the anchors and can be moved anywhere around the image. Any available anchor point can be used for this purpose. The generated splines are updated in all the channels. Users can perform this from any image axis they want. The below video provides and example.
 
 <video src="media/roi_update.mp4" controls="controls" style="max-width: 730px;"></video>
 
-<h5>ROI width (expansion)</h5>
+<h5>Orthogonal expansion</h5>
 
-In the above video, the images are analyzed using along a spline. This method is similar to "line scan" in imaging. Users can expand their chosen ROI and transform it to a quadrilateral. In a quadrilateral ROI case, the profiles along the width of the ROI is averaged. The software rotates the image in the backend until the line segment is perpendicular to the vertical image axis, then records the intensity values centered around the spline. This option can be accessed in the ROI panel. Please keep in mind that the width values are entered in pixels. Once the value is changed, a progress window appears to relay progress for each images. This process is robust but please keep in mind that the length of this process depends on the length of the ROI. The below video shows an example in real time on a standard laptop.
+In the above video, the images are analyzed using along a spline. This method is similar to "line scan" in imaging. As it can be seen from the images in this tutorial, the extracted profiles are somewhat noisy. Users can average orthogonal to the selection spline. The software rotates the image in the backend until the line segment is perpendicular to the vertical image axis, then records the intensity values centered around the spline.  Please keep in mind that the width values are entered in pixels. Once the value is changed, a progress window appears to relay progress for each images. The below video shows an example in real time on a standard laptop.
 
 <video src="media/roi_expansion.mp4" controls="controls" style="max-width: 730px;"></video>
 
@@ -228,11 +224,22 @@ $Tortuosity= \frac{\text{Actual path length}}{\text{Distance between endpoints}}
 <br>
 
 <p style="text-align: justify;">
-Each image is automatically binarized as soon as they are loaded into the interface. Once the user selects their ROI, software identifies intersecting binary objects. Each object is rotated around their major axis until it is horizontal. First, <a href = "https://www.mathworks.com/help/curvefit/cubic-smoothing-splines.html">a cubic smoothing spline</a> is fitted onto each objects's coordinate space. Then, the splines are extrapolated to identify adjacent objects. If the extrapolated spline intersects a nearby object, the spline is re-evaluated using the combined coordinate space of intersecting objects. The fitting process is repeated until the spline does not pass through any additional binary object. The fitted splines are shown with white solid lines and all the binary objects used for fitting are shown in different colors. The burnt orange, the top object, shows an example of combined objects to identify a single Z disk stripe. While the distance between endpoints, shown in dashed grey line, determined as the "straight line" distance between two points in two dimensional space, the actual path length is calculated as the summation of point to point distance along each spline.
+Each image is automatically binarized as soon as they are loaded into the interface. Once the user selects their section of the image, software identifies intersecting binary objects. Each object is rotated around their major axis until it is horizontal. First, <a href = "https://www.mathworks.com/help/curvefit/cubic-smoothing-splines.html">a cubic smoothing spline</a> is fitted onto each objects's coordinate space. Then, the splines are extrapolated to identify adjacent objects. If the extrapolated spline intersects a nearby object, the spline is re-evaluated using the combined coordinate space of intersecting objects. The fitting process is repeated until the spline does not pass through any additional binary object. The fitted splines are shown with white solid lines and all the binary objects used for fitting are shown in different colors. The burnt orange, the top object, shows an example of combined objects to identify a single Z disk stripe. While the distance between endpoints, shown in dashed grey line, determined as the "straight line" distance between two points in two dimensional space, the actual path length is calculated as the summation of point to point distance along each spline.
+
+
+The images are binarized using a predefined threshold. Users can change this value through the Advanced controls. The intensity threshold ranges from 0 to 1 relative to the minimum and the maximum intensity values.
+
+<video src="media/binary_update.mp4" controls="controls" style="max-width: 730px;"></video>
+
+The extend of the interpolated spline can be changed from the user interface. Below example shows that the adjacent blobs are not connected because of the reduced padding value.
+
+<a href="media/padding_expansion.png" target="_blank">![padding_expansion](media/padding_expansion.png)</a>
+
 </p>
 
 <br>
 <br>
+
 ### Export results
 
 Once users are done with their analysis, they can export the analysis into their host computers. A summary Excel sheet and an analysis file with .myoprof extension are saved. The exported analysis files can be loaded back into the software to [revisit the analysis](../load_analysis/load_analysis.html).
